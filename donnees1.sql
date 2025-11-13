@@ -11,7 +11,7 @@ FROM Employee
 WHERE Employee.id NOT IN (
     SELECT employee_id
     FROM Leave
-)
+);
 
 -- 3 - Afficher les congés de tel sorte qu’on voie l’id du congé, le début du congé, la fin du congé, le nom & prénom de l’employé qui prend congé et le nom de son équipe.
 
@@ -26,3 +26,9 @@ INNER JOIN Team as T
 ON E.team_id = T.id
 INNER JOIN Employee as E
 ON L.employee_id = E.id;
+
+-- 4. Affichez par le nombre d’employés par contract_type, vous devez afficher le type de contrat, et le nombre d’employés associés.
+
+SELECT contract_type, COUNT(*)
+FROM Employee
+GROUP BY contract_type;
