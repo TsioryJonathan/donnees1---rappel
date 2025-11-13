@@ -12,3 +12,17 @@ WHERE Employee.id NOT IN (
     SELECT employee_id
     FROM Leave
 )
+
+-- 3 - Afficher les congés de tel sorte qu’on voie l’id du congé, le début du congé, la fin du congé, le nom & prénom de l’employé qui prend congé et le nom de son équipe.
+
+SELECT L.id, 
+       L.start_date,
+       L.end_date,
+       E.first_name,
+       E.last_name,
+       T.name
+FROM Leave as L
+INNER JOIN Team as T
+ON E.team_id = T.id
+INNER JOIN Employee as E
+ON L.employee_id = E.id;
